@@ -365,3 +365,9 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 .hero-photo{background-position:center 38%}
 .hero-inner .hero-front-text{position:relative;z-index:4;color:#fff;font-size:clamp(24px,6.4vw,112px);margin:12px 0 0;text-align:left}
 @media(max-width:600px){.hero-inner .hero-back-text{font-size:11.8vw}.hero-inner .hero-front-text{font-size:8vw}}
+
+/* Hero readability: preserve depth without hiding the headline */
+.hero-inner .hero-back-text{font-size:clamp(28px,11.5vw,200px);letter-spacing:-.065em;white-space:nowrap;z-index:2}
+.hero-inner .hero-cutout{mask-image:linear-gradient(to bottom,#000 0%,#000 18%,transparent 30%,transparent 49%,#000 65%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 18%,transparent 30%,transparent 49%,#000 65%);}
+.hero-inner .hero-front-text{z-index:4;text-align:left}
+@media(max-width:600px){.hero-inner .hero-back-text{font-size:11.2vw}.hero-inner .hero-front-text{font-size:8vw}.hero-inner .hero-cutout{display:none}}
