@@ -421,3 +421,18 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 #home .hero-photo,#home .hero-cutout{filter:grayscale(1) brightness(.60)}
 #home .hero-shade{background:linear-gradient(0deg,#0008,transparent 40%)}
 @media(max-width:850px){#home .hero-cutout{mask-position:center center!important;-webkit-mask-position:center center!important}}
+
+/* Reference composition: desktop coordinates proportional to hero */
+@media(min-width:851px){
+#home .hero-inner{box-sizing:border-box;width:100%;max-width:100%}
+#home .eyebrow{top:23%;left:5.5%;margin:0}
+#home .layered-hero-title{left:5.5%;top:29.5%;width:86%;max-width:86%;box-sizing:border-box}
+#home .hero-back-text{width:100%;max-width:100%}
+#home .hero-front-text{font-size:5.15vw;line-height:1.05;letter-spacing:-.035em;margin:0}
+#home .hero-bottom{left:5.5%;width:88%;bottom:11%;align-items:flex-end}
+#home .hero-bottom>div:first-child{max-width:34vw}
+#home .intro{font-size:clamp(15px,1.18vw,20px);line-height:1.55;margin:0 0 28px}
+#home .hero-index{display:block;min-width:12vw;margin-bottom:0}
+#home .hero-photo,#home .hero-cutout{background-position:center 24%}
+#home .hero-cutout{mask-position:center 24%!important;-webkit-mask-position:center 24%!important}
+}
