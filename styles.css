@@ -412,3 +412,12 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 #home .hero-front-text{position:relative;display:block;z-index:4;font-size:5.5vw;line-height:1.05;margin:0;transform:none;text-align:left;white-space:nowrap}
 #home .hero-bottom{position:absolute;bottom:11%;left:5.5%;width:89%;z-index:5;align-items:end}
 @media(max-width:850px){#home{min-height:680px}#home .hero-photo,#home .hero-cutout{background-position:center center}#home .eyebrow{top:18%;left:6%;max-width:88%;font-size:10px}#home .layered-hero-title{top:35%;left:6%;width:88%}#home .hero-front-text{font-size:8vw}#home .hero-bottom{left:6%;width:88%;bottom:8%}#home .hero-index{display:none}}
+
+/* Fit headline to actual container; use PNG alpha as mask over matching original pixels */
+#home .hero-back-text{width:100%;max-width:100%;min-width:0;font-size:0!important;letter-spacing:0!important}
+#home .hero-back-text svg{width:100%!important;max-width:100%!important;height:auto!important;overflow:hidden;display:block}
+#home .hero-back-text svg text{font-size:190px!important;letter-spacing:0!important}
+#home .hero-cutout{background-image:url('assets/portrait.jpg');mask:url('assets/DSC04697.png') center 38% / cover no-repeat!important;-webkit-mask:url('assets/DSC04697.png') center 38% / cover no-repeat!important}
+#home .hero-photo,#home .hero-cutout{filter:grayscale(1) brightness(.60)}
+#home .hero-shade{background:linear-gradient(0deg,#0008,transparent 40%)}
+@media(max-width:850px){#home .hero-cutout{mask-position:center center!important;-webkit-mask-position:center center!important}}
