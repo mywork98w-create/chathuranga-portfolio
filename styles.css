@@ -436,3 +436,6 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 #home .hero-photo,#home .hero-cutout{background-position:center 24%}
 #home .hero-cutout{mask-position:center 24%!important;-webkit-mask-position:center 24%!important}
 }
+
+/* Slight rightward portrait adjustment, keeping mask and photo registered */
+@media(min-width:851px){#home .hero-photo,#home .hero-cutout{background-position:calc(50% + 3.5vw) 24%}#home .hero-cutout{mask-position:calc(50% + 3.5vw) 24%!important;-webkit-mask-position:calc(50% + 3.5vw) 24%!important}#home .hero-photo,#home .hero-cutout{background-size:max(107vw, calc(100svh * 1.613)) auto; }#home .hero-cutout{mask-size:max(107vw, calc(100svh * 1.613)) auto!important;-webkit-mask-size:max(107vw, calc(100svh * 1.613)) auto!important}}
