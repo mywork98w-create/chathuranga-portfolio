@@ -371,3 +371,15 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 .hero-inner .hero-cutout{mask-image:linear-gradient(to bottom,#000 0%,#000 18%,transparent 30%,transparent 49%,#000 65%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 18%,transparent 30%,transparent 49%,#000 65%);}
 .hero-inner .hero-front-text{z-index:4;text-align:left}
 @media(max-width:600px){.hero-inner .hero-back-text{font-size:11.2vw}.hero-inner .hero-front-text{font-size:8vw}.hero-inner .hero-cutout{display:none}}
+
+/* Reference hero — full-width solid headline and localized portrait occlusion */
+#home .hero-inner{max-width:none;padding:23vh 5.5% 11vh;justify-content:space-between}
+#home .hero-photo,#home .hero-cutout{background-image:url('assets/portrait.jpg');background-size:cover;background-position:center 38%}
+#home .hero-cutout{display:block;mask-image:none;-webkit-mask-image:none;filter:grayscale(1) brightness(.86) contrast(1.08);clip-path:polygon(48% 28%,49% 24%,50% 20%,52% 15%,56% 12%,61% 12%,65% 10%,69% 14%,72% 24%,73% 30%,72% 35%,70% 37%,71% 43%,69% 49%,65% 53%,60% 54%,56% 50%,53% 47%,51% 43%,50% 40%,48% 37%,49% 34%);z-index:3}
+#home .layered-hero-title{position:absolute;top:30%;left:5.5%;width:89%;margin:0;z-index:auto}
+#home .hero-back-text{font-size:clamp(30px,13.1vw,260px);font-weight:700;letter-spacing:-.055em;line-height:.9;color:white;z-index:2;white-space:nowrap}
+#home .hero-front-text{font-size:clamp(24px,6.1vw,125px);font-weight:700;line-height:1;margin-top:12px;z-index:4}
+#home .hero-front-text .accent{color:#c11e20}
+#home .hero-bottom{width:100%}
+#home .intro{max-width:550px}
+@media(max-width:850px){#home .hero-inner{padding:135px 6% 65px}#home .layered-hero-title{left:6%;width:88%;top:36%}#home .hero-back-text{font-size:12vw}#home .hero-front-text{font-size:8vw}#home .hero-cutout{display:none}#home .hero-photo{background-position:center center}}
