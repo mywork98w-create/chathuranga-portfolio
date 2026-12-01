@@ -304,3 +304,32 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
         font-size: 8vw;
     }
 }
+
+.hero-inner .hero-back-text {
+    color: #fff;
+    font-size: clamp(34px, 10.8vw, 185px);
+    z-index: auto;
+}
+
+.hero-inner .hero-back-text::after {
+    color: transparent;
+    -webkit-text-stroke: 1.2px #fff;
+    z-index: 4;
+}
+
+.hero-inner .hero-cutout {
+    mask-image: radial-gradient(
+        ellipse 40% 65% at 53% 45%,
+        black 65%,
+        transparent 100%
+    );
+}
+
+@media (max-width: 600px) {
+    .hero-inner .hero-back-text {
+        font-size: 10.8vw;
+    }
+    .hero-inner .hero-front-text {
+        font-size: 8vw;
+    }
+}
