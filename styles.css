@@ -439,3 +439,6 @@ h1,h2,h3,p,.project-meta,.about-detail{overflow-wrap:break-word}
 
 /* Slight rightward portrait adjustment, keeping mask and photo registered */
 @media(min-width:851px){#home .hero-photo,#home .hero-cutout{background-position:calc(50% + 3.5vw) 24%}#home .hero-cutout{mask-position:calc(50% + 3.5vw) 24%!important;-webkit-mask-position:calc(50% + 3.5vw) 24%!important}#home .hero-photo,#home .hero-cutout{background-size:max(107vw, calc(100svh * 1.613)) auto; }#home .hero-cutout{mask-size:max(107vw, calc(100svh * 1.613)) auto!important;-webkit-mask-size:max(107vw, calc(100svh * 1.613)) auto!important}}
+
+/* Unified desktop text alignment */
+@media(min-width:851px){#home .eyebrow,#home .layered-hero-title,#home .hero-bottom{left:5.5%;padding-left:0;margin-left:0;text-align:left}#home .layered-hero-title{width:89%;max-width:89%;top:30%;padding:0}#home .hero-back-text,#home .hero-front-text{left:0;padding:0;margin:0;text-indent:0;text-align:left}#home .hero-front-text{font-size:5.5vw;line-height:1.05}#home .hero-bottom{width:89%}#home .intro{margin-left:0;padding-left:0}#home .hero-actions{justify-content:flex-start;margin-left:0;padding-left:0}}
