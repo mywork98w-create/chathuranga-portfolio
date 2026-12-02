@@ -65,6 +65,11 @@ body{background:var(--black);color:var(--ink)}
 @media(max-width:850px){#home.premium-hero{min-height:0;padding-bottom:40px}#home .premium-portrait{height:clamp(300px,52svh,500px)}#home .premium-copy h1{font-size:clamp(30px,8.2vw,62px)}}
 @supports(content-visibility:auto){#behind-the-scenes,#experience{content-visibility:auto;contain-intrinsic-size:auto 700px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style><style id="portrait-edge-refinement">
+#home .premium-portrait{background-size:auto 96%;mask-size:auto 96%;-webkit-mask-size:auto 96%;background-position:center bottom;mask-position:center bottom;-webkit-mask-position:center bottom;filter:drop-shadow(0 0 5px #0a0a0a)}
+#home .premium-portrait::after{background:linear-gradient(to bottom,#0a0a0a 0%,transparent 9%),linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,.7) 10%,transparent 32%),linear-gradient(to right,#0a0a0a 0%,rgba(10,10,10,.35) 12%,transparent 26%,transparent 74%,rgba(10,10,10,.35) 88%,#0a0a0a 100%)}
+@media(min-width:851px){#home .premium-portrait{width:115%;transform:translateX(-4%);height:100%;background-size:auto 96%;mask-size:auto 96%;-webkit-mask-size:auto 96%}}
+@media(max-width:850px){#home .premium-portrait{width:100%;transform:none;background-size:contain;mask-size:contain;-webkit-mask-size:contain}}
 </style></head>
 <body>
 <header class="site-header"><a aria-label="Chathuranga Fonseka home" class="logo" href="#home">CF<span>.</span><span class="brand-name">CHATHURANGA FONSEKA</span></a><button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu" class="menu-toggle"><span></span><span></span></button><nav class="nav" id="site-nav"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#services">Services</a><a href="#behind-the-scenes">Behind the Scenes</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><a class="header-cta" href="#contact">HIRE ME <span>↗</span></a></header>
