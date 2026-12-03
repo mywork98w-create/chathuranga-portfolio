@@ -1,3 +1,4 @@
+
 name: Google Drive Sync
 
 on:
@@ -21,10 +22,53 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/drive.readonly
         id: auth
 
-      - name: Test Google Drive API
+      - name: Test Portfolio Folders
         env:
           ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
-          curl --fail --silent --show-error \
-            -H "Authorization: Bearer $ACCESS_TOKEN" \
-            "https://www.googleapis.com/drive/v3/files?pageSize=1&fields=files(id,name)"
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.parse
+
+          token = os.environ["ACCESS_TOKEN"]
+
+          def list_files(query):
+              files = []
+              page = None
+              while True:
+                  params = {
+                      "q": query,
+                      "fields": "nextPageToken,files(id,name,mimeType)",
+                      "pageSize": 100
+                  }
+                  if page:
+                      params["pageToken"] = page
+                  url = "https://www.googleapis.com/drive/v3/files?" + urllib.parse.urlencode(params)
+                  request = urllib.request.Request(
+                      url,
+                      headers={"Authorization": "Bearer " + token}
+                  )
+                  with urllib.request.urlopen(request) as response:
+                      data = json.load(response)
+                  files.extend(data.get("files", []))
+                  page = data.get("nextPageToken")
+                  if not page:
+                      return files
+
+          for name in ["behand the camara", "Work"]:
+              print("\n========== " + name + " ==========")
+              folders = list_files(
+                  f"name = '{name}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
+              )
+              if not folders:
+                  raise RuntimeError(f"Folder not found: {name}")
+              for folder in folders:
+                  files = list_files(
+                      f"'{folder['id']}' in parents and trashed = false"
+                  )
+                  print("Total files:", len(files))
+                  for file in files:
+                      print(file["name"], "-", file["mimeType"])
+          PY
